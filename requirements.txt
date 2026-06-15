@@ -14,3 +14,4 @@ djangorestframework-gis
 pyproj
 gpxpy
 gunicorn
+python-decouple

@@ -13,6 +13,7 @@ Author: Montserrat F. Martínez
 """
 import os
 from datetime import timedelta
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,26 +23,26 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-m#b*y6mah4=di30#i4_+_q6y^zxux$vg&9xr#%b16u2#2h4!8d'
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-m#b*y6mah4=di30#i4_+_q6y^zxux$vg&9xr#%b16u2#2h4!8d')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-CORS_ORIGIN_ALLOW_ALL=True
-CORS_ALLOW_CREDENTIALS = True
-ALLOWED_HOSTS = ['*']
-SECURE_SSL_REDIRECT = False
+DEBUG = config('DEBUG', default=True, cast=bool)
+CORS_ORIGIN_ALLOW_ALL = config('CORS_ORIGIN_ALLOW_ALL', default=True, cast=bool)
+CORS_ALLOW_CREDENTIALS = config('CORS_ALLOW_CREDENTIALS', default=True, cast=bool)
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*').split(',')
+SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=False, cast=bool)
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
-SUPPORT_TEAM = 'Equipo CEDEUS'
-MAIL = 'observatorio.cedeus@gmail.com' #'contacto.plataformamunicipal@gmail.com'
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_USE_TLS = True
-EMAIL_PORT = 587
-EMAIL_HOST_USER = MAIL
-EMAIL_HOST_PASSWORD = 'jggfqiafkcymlwwm' #ucztuvpjdtccrghw
-DEFAULT_FROM_EMAIL = 'Plataforma Municipal <contacto.plataformamunicipal@gmail.com>'
+SUPPORT_TEAM = config('SUPPORT_TEAM', default='Equipo CEDEUS')
+MAIL = config('MAIL', default='observatorio.cedeus@gmail.com')
+EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default=MAIL)
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='Plataforma Municipal <contacto.plataformamunicipal@gmail.com>')
 
 # Application definition
 
@@ -124,13 +125,13 @@ WSGI_APPLICATION = 'apr.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        'NAME': 'ssr_loslagos',
-        'USER': 'postgres',
-        'PASSWORD': 'pg',
-        'HOST': 'localhost',
-        'PORT': '',
+        'NAME': config('DB_NAME', default='ssr_loslagos'),
+        'USER': config('DB_USER', default='postgres'),
+        'PASSWORD': config('DB_PASSWORD', default='pg'),
+        'HOST': config('DB_HOST', default='localhost'),
+        'PORT': config('DB_PORT', default=''),
         'OPTIONS': {
-            'options': '-c search_path=public,ssr,infraestructura,log',
+            'options': config('DB_OPTIONS', default='-c search_path=public,ssr,infraestructura,log'),
         },
     },
 }
