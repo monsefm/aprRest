@@ -1,8 +1,18 @@
-bin
 lib
 lib64
 share
 __pycache__
 pyvenv.cfg
 
+#BIN
+bin/
+
+# Environments
 .env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pyvenv.cfg
